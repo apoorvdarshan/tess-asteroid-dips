@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this analysis, please cite the Zenodo preprint."
+title: "Passing asteroids among TESS single-transit candidates: code and results"
+authors:
+  - family-names: Darshan
+    given-names: Apoorv
+    orcid: "https://orcid.org/0009-0006-8989-0151"
+repository-code: "https://github.com/apoorvdarshan/tess-asteroid-dips"
+preferred-citation:
+  type: generic
+  title: "Passing Asteroids among TESS Single-Transit Community Candidates"
+  authors:
+    - family-names: Darshan
+      given-names: Apoorv
+      orcid: "https://orcid.org/0009-0006-8989-0151"
+  year: 2026
+  date-published: "2026-12-22"
+  publisher:
+    name: Zenodo
+  notes: "Preprint"
+  doi: "10.5281/zenodo.25523172"
+  url: "https://zenodo.org/records/25523172"

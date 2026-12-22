@@ -1,0 +1,397 @@
+{
+ "original": {
+  "selected": 193,
+  "with_data": 190,
+  "event": {
+   "usable": 185,
+   "dips": 179,
+   "fixed_sky_measured": 179,
+   "tracks": 140,
+   "strict": {
+    "k": 92,
+    "n": 185,
+    "percent": 49.7,
+    "low": 42.3,
+    "high": 57.2
+   },
+   "fixed_with_track": {
+    "k": 124,
+    "n": 136,
+    "percent": 91.2,
+    "low": 85.1,
+    "high": 95.4
+   },
+   "fixed_without_track": {
+    "k": 0,
+    "n": 43,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 8.2
+   },
+   "raw_removed_strict": 56,
+   "raw_removed_with_track": 72,
+   "raw_removed_without_track": 0
+  },
+  "median_latitude": 12.7,
+  "depth_range_flagged": [
+   746,
+   3142,
+   28938
+  ],
+  "residual_fixed_over_3": [
+   "14611330",
+   "239142212",
+   "250187388",
+   "252908198",
+   "350517548",
+   "388803989",
+   "9376051",
+   "95857505"
+  ],
+  "residual_moving_over_3": [],
+  "stars": [
+   185,
+   92
+  ],
+  "control": {
+   "usable": 190,
+   "dips": 5,
+   "fixed_sky_measured": 5,
+   "tracks": 3,
+   "strict": {
+    "k": 0,
+    "n": 190,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 1.9
+   },
+   "fixed_with_track": null,
+   "fixed_without_track": {
+    "k": 0,
+    "n": 5,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 52.2
+   },
+   "raw_removed_strict": 0,
+   "raw_removed_with_track": 0,
+   "raw_removed_without_track": 0
+  },
+  "objects": {
+   "tracks": 140,
+   "matched": 128,
+   "strict_close": 19,
+   "strict_wide": 56,
+   "strict_loosest": 86,
+   "strict_max_angle": 13.453,
+   "distinct": 87,
+   "followable": 78,
+   "over90": 78,
+   "median_reversed": 0.139
+  },
+  "wide_objects": {
+   "flagged": 92,
+   "matched": 92,
+   "distinct": 88,
+   "max_sep": 7.6,
+   "median_sep": 1.8,
+   "max_rate_diff": 1.0,
+   "median_rate_diff": 0.13
+  }
+ },
+ "heldout": {
+  "selected": 173,
+  "with_data": 160,
+  "event": {
+   "usable": 152,
+   "dips": 129,
+   "fixed_sky_measured": 128,
+   "tracks": 26,
+   "strict": {
+    "k": 9,
+    "n": 152,
+    "percent": 5.9,
+    "low": 2.7,
+    "high": 10.9
+   },
+   "fixed_with_track": {
+    "k": 16,
+    "n": 22,
+    "percent": 72.7,
+    "low": 49.8,
+    "high": 89.3
+   },
+   "fixed_without_track": {
+    "k": 0,
+    "n": 106,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 3.4
+   },
+   "raw_removed_strict": 5,
+   "raw_removed_with_track": 11,
+   "raw_removed_without_track": 0
+  },
+  "median_latitude": 41.2,
+  "depth_range_flagged": [
+   1277,
+   2397,
+   33873
+  ],
+  "residual_fixed_over_3": [],
+  "residual_moving_over_3": [],
+  "stars": [
+   145,
+   9
+  ],
+  "control": {
+   "usable": 160,
+   "dips": 7,
+   "fixed_sky_measured": 7,
+   "tracks": 3,
+   "strict": {
+    "k": 0,
+    "n": 160,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 2.3
+   },
+   "fixed_with_track": null,
+   "fixed_without_track": {
+    "k": 0,
+    "n": 7,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 41.0
+   },
+   "raw_removed_strict": 0,
+   "raw_removed_with_track": 0,
+   "raw_removed_without_track": 0
+  },
+  "objects": {
+   "tracks": 26,
+   "matched": 24,
+   "strict_close": 3,
+   "strict_wide": 6,
+   "strict_loosest": 9,
+   "strict_max_angle": 10.217,
+   "distinct": 9,
+   "followable": 7,
+   "over90": 7,
+   "median_reversed": 0.214
+  },
+  "wide_objects": {
+   "flagged": 9,
+   "matched": 9,
+   "distinct": 9,
+   "max_sep": 2.7,
+   "median_sep": 1.9,
+   "max_rate_diff": 0.3,
+   "median_rate_diff": 0.12
+  }
+ },
+ "planet": {
+  "selected": 184,
+  "with_data": 184,
+  "event": {
+   "usable": 157,
+   "dips": 139,
+   "fixed_sky_measured": 139,
+   "tracks": 3,
+   "strict": {
+    "k": 0,
+    "n": 157,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 2.3
+   },
+   "fixed_with_track": {
+    "k": 0,
+    "n": 3,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 70.8
+   },
+   "fixed_without_track": {
+    "k": 0,
+    "n": 136,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 2.7
+   },
+   "raw_removed_strict": 0,
+   "raw_removed_with_track": 0,
+   "raw_removed_without_track": 0
+  },
+  "median_latitude": 13.7,
+  "depth_range_flagged": null,
+  "residual_fixed_over_3": [],
+  "residual_moving_over_3": [],
+  "stars": [
+   157,
+   0
+  ],
+  "control": {
+   "usable": 184,
+   "dips": 2,
+   "fixed_sky_measured": 2,
+   "tracks": 3,
+   "strict": {
+    "k": 0,
+    "n": 184,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 2.0
+   },
+   "fixed_with_track": null,
+   "fixed_without_track": {
+    "k": 0,
+    "n": 2,
+    "percent": 0.0,
+    "low": 0.0,
+    "high": 84.2
+   },
+   "raw_removed_strict": 0,
+   "raw_removed_with_track": 0,
+   "raw_removed_without_track": 0
+  }
+ },
+ "limit_sweep": {
+  "10": [
+   7,
+   2,
+   0
+  ],
+  "20": [
+   33,
+   5,
+   0
+  ],
+  "25": [
+   52,
+   7,
+   0
+  ],
+  "35": [
+   92,
+   9,
+   0
+  ],
+  "50": [
+   112,
+   13,
+   0
+  ],
+  "65": [
+   118,
+   14,
+   0
+  ]
+ },
+ "joint_sweep": {
+  "combinations": 288,
+  "planets_max": 0,
+  "heldout_rate_lower": 288
+ },
+ "latitude": {
+  "0-6": {
+   "original": [
+    11,
+    20
+   ],
+   "heldout": [
+    1,
+    8
+   ],
+   "planet": [
+    0,
+    32
+   ]
+  },
+  "6-12": {
+   "original": [
+    38,
+    59
+   ],
+   "heldout": [
+    3,
+    20
+   ],
+   "planet": [
+    0,
+    41
+   ]
+  },
+  "12-20": {
+   "original": [
+    22,
+    46
+   ],
+   "heldout": [
+    4,
+    17
+   ],
+   "planet": [
+    0,
+    22
+   ]
+  },
+  "20-40": {
+   "original": [
+    19,
+    39
+   ],
+   "heldout": [
+    0,
+    30
+   ],
+   "planet": [
+    0,
+    42
+   ]
+  },
+  "40-91": {
+   "original": [
+    2,
+    21
+   ],
+   "heldout": [
+    1,
+    77
+   ],
+   "planet": [
+    0,
+    20
+   ]
+  }
+ },
+ "largest_group": {
+  "original": [
+   66,
+   103
+  ],
+  "heldout": [
+   6,
+   51
+  ]
+ },
+ "distinct_objects_both": 96,
+ "chance": {
+  "n": 16,
+  "close": 0.0,
+  "wide": 0.0017,
+  "loosest": 0.0241
+ },
+ "superposed": {
+  "dips": 373,
+  "strict": 76,
+  "planet_up_to_35": [
+   55,
+   103
+  ],
+  "planet_over_75": [
+   2,
+   51
+  ]
+ }
+}

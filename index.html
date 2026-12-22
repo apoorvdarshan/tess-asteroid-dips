@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asteroid or planet? TESS single-transit candidates checked | Apoorv Darshan</title>
+<meta name="description" content="Look up 337 TESS single-transit candidate dips by TIC number and see which ones fade when the light of a passing asteroid is kept out of the sky estimate.">
+<meta name="author" content="Apoorv Darshan">
+<meta name="citation_title" content="Passing Asteroids among TESS Single-Transit Community Candidates">
+<meta name="citation_author" content="Darshan, Apoorv">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_doi" content="10.5281/zenodo.25523172">
+<meta name="citation_pdf_url" content="https://apoorvdarshan.github.io/tess-asteroid-dips/paper/asteroids.pdf">
+<link rel="canonical" href="https://apoorvdarshan.github.io/tess-asteroid-dips/">
+<link rel="icon" href="site/icon.svg">
+<link rel="stylesheet" href="site/style.css">
+<script src="site/chart.js" defer></script>
+<header>
+  <strong><img src="site/icon.svg" alt="" width="64" height="64">Asteroid or planet?</strong>
+  <nav><a href="https://apoorvdarshan.com">Apoorv Darshan ↗</a><a href="https://github.com/apoorvdarshan/tess-asteroid-dips">GitHub ↗</a></nav>
+</header>
+<main>
+  <section>
+    <h1>When a passing asteroid looks like a planet</h1>
+    <p>A star that dims once may have a planet. It may also have had an asteroid drift past, adding light to the pixels NASA’s TESS uses to measure the sky. I tested two groups of candidates for the second case.</p>
+    <div class="links"><a href="paper/asteroids.pdf">Read preprint ↗</a><a href="results/flagged.csv" download>Flagged stars CSV ↓</a></div>
+    <small>22 December 2026 · Not peer reviewed<br><a href="https://doi.org/10.5281/zenodo.25523172">DOI: 10.5281/zenodo.25523172</a></small>
+  </section>
+  <figure>
+    <div class="switch" hidden>
+      <button data-sample="original" aria-pressed="true">Original</button><button data-sample="heldout" aria-pressed="false">Held-out</button><button data-sample="planet" aria-pressed="false">Known planets</button>
+    </div>
+    <a id="fallback" href="paper/figure2.png"><img src="paper/figure2.png" alt="Flagged dips cluster near the plane of the solar system. None of the known planets is flagged."></a>
+    <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" hidden></svg>
+    <figcaption aria-live="polite"></figcaption>
+    <form id="find" hidden><label for="tic">Look up a star</label><input id="tic" inputmode="numeric" placeholder="TIC number, e.g. 356657070" autocomplete="off"><button>Check</button><output for="tic"></output></form>
+  </figure>
+</main>
+<details>
+  <summary>What the test does, and what it cannot say</summary>
+  <div class="explain">
+    <a href="paper/figure1.png"><img src="paper/figure1.png" alt="Asteroid 9531 Jean-Luc crosses the sky pixels of TIC 434095530 while its light curve dips. The dip disappears when other sky pixels are used."></a>
+    <p>TESS subtracts an estimate of the sky from each star. When an asteroid crosses the pixels used for that estimate, too much light is removed and the star appears to fade. I measured each dip again with other sky pixels. A dip is flagged when at most 35% of it is left in three separate estimates and a moving light crossed the sky pixels at the same time.</p>
+    <p>A flag means the dip is consistent with contaminated sky. It does not rule out a planet: a real transit can happen while an asteroid passes. A star that is not flagged has not been confirmed as a planet host either.</p>
+    <p>The two groups were put together differently, so neither rate describes TESS candidates in general. The original group also shaped the test. The held-out group did not.</p>
+    <p>The paper discloses AI assistance with research, analysis, writing and review. <a href="https://github.com/apoorvdarshan/tess-asteroid-dips#reproduce">Reproduce the analysis</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Paper: CC BY 4.0</a> · <a href="https://orcid.org/0009-0006-8989-0151">ORCID</a></p>
+  </div>
+</details>
+<footer><span>Data: NASA TESS, ExoFOP, JPL</span><span id="visits" title="One visit per browser per UTC day using local storage"></span></footer>
+</html>

@@ -1,0 +1,241 @@
+\documentclass{aastex702}
+\shorttitle{Asteroids among TESS single-transit candidates}
+\shortauthors{A. Darshan}
+\received[]{Preprint, 22 December 2026; not peer reviewed}
+\hypersetup{pdftitle={Passing Asteroids among TESS Single-Transit Community Candidates},pdfauthor={Apoorv Darshan}}
+\begin{document}
+\title{Passing Asteroids among TESS\\Single-Transit Community Candidates}
+\author[orcid=0009-0006-8989-0151]{Apoorv Darshan}
+\affiliation{Independent researcher, India}
+\email{apoorvdarshan@gmail.com}
+
+\begin{abstract}
+An asteroid that crosses the pixels TESS uses to measure the sky can make
+a star appear to dim. I tested how often this accounts for dips in a public
+list of single-transit candidates. A dip was flagged when three alternative
+sky estimates each left less than 35\% of it and a moving source crossed the
+sky pixels at the same time. In the 185 measurable candidates used to develop
+the test, 92 dips are flagged. With the criteria then frozen, the test flags 9
+of 152 other candidates from the same list and none of 157 transits of known
+planets. Every flagged dip coincides with a known Solar System object within
+8~arcsec and 1.1~arcsec~hr$^{-1}$. In raw detector counts, 61 of the 101
+flagged dips disappear when only the sky pixels change. The two groups
+differ in how they were assembled, so neither fraction is a rate for TESS
+candidates in general. A flag does not rule out a planet: the test can also
+reject a real transit that coincides with an asteroid. I list the flagged
+stars so that these events can be checked before follow-up.
+\end{abstract}
+
+\section{A dip caused by added light}
+Planets on long orbits may transit only once while TESS watches. Such single
+events cannot be confirmed by repetition, which makes them vulnerable to
+one-time artifacts. One is well known. The pipeline estimates the sky from
+pixels near the star and subtracts it. If an asteroid brightens those pixels,
+too much light is removed and the star seems to fade.
+
+Earlier searches rejected such events. \citet{hawthorn} attributed 170 of 736
+southern candidates with two transits to asteroids, along with three objects
+from the TESS and community candidate lists. \citet{magliano} attributed two
+of 48 single events to a passing Solar System object. \citet{cassese}
+simulated minor planets near the ecliptic and urged searches for single
+transits to check for them. I found no published count for the community
+single-transit candidates, nor a list of the affected stars.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.86\linewidth]{figure1.png}
+\caption{TIC 434095530 in Sector 42. Top: change in raw counts within
+15~minutes of each label, relative to the mean stellar signal per aperture
+pixel. The color scale saturates. The green cross is the position predicted by
+JPL for asteroid 9531 Jean-Luc. White outlines the stellar aperture; cyan
+outlines the pipeline's sky pixels. Bottom: half-hour means of the pipeline
+light curve and of raw counts with the sky measured in other pixels. Shading
+marks the central interval used to measure the dip.}
+\label{fig:example}
+\end{figure}
+
+Figure~\ref{fig:example} shows an example. \citet{lafarga} list TIC 434095530
+as a new single-transit candidate and note a possible flux increase in another
+reduction that could indicate a false alarm. The dip of $5839\pm370$~ppm
+coincides with asteroid 9531 Jean-Luc crossing the sky pixels. In raw counts,
+the pipeline's sky pixels give a loss of $5067\pm471$~ppm and other
+pixels give $396\pm294$~ppm.
+
+\section{Samples}
+The parent list holds 368 community TESS objects of interest from
+\href{https://doi.org/10.26134/ExoFOP5}{ExoFOP} with a blank or zero period, as
+\href{https://github.com/coracle-us/duo-transits/tree/608118a8520f80d72d1b75a04f6926a73bb55031}{compiled}
+by \citet{mcbee}. I divided it into two groups.
+
+\textit{Original candidates.} These are the 193 stars for which McBee found
+no second transit. I chose the test criteria while studying
+them, so their result describes this group and cannot validate the test.
+
+\textit{Held-out candidates.} These are the other 173 entries, after leaving
+out two on stars in the first group. They include stars classified there as
+eclipsing binaries, blends or repeating signals, events that were not recovered, and
+61 entries without a class. I wrote down the criteria, code and three
+predictions before retrieving their pixels. The protocol is in the repository;
+it was not publicly registered. I later corrected how the code measures the length of
+a moving source's path. No flag changed.
+
+\textit{Known planets.} To see whether the test rejects real transits, I took
+184 confirmed or known planets with periods above 3 days, matched to
+the original candidates in depth, duration, magnitude and ecliptic latitude. I
+drew one observed transit of each at random before reading any flux.
+
+I used two-minute target pixel files, or the TESS-SPOC files where these were
+missing. Files exist for 190, 160 and 184 events. After requiring
+adequate coverage of the dip and both sides, 185, 152 and 157 are measurable.
+The held-out events fall on 145 stars.
+
+\section{Test}
+For an event of duration $D$, I fitted a line to the flux between $0.65D$ and
+$2D$ from the center and measured the mean loss within $0.36D$. Uncertainties
+combine the scatter in half-hour blocks with a white-noise floor. A dip
+must exceed three times its uncertainty. It is flagged if all of
+the following hold:
+\begin{enumerate}
+\item Faint pixels around the star show their own loss above three
+uncertainties. Its half-hour shape correlates with that of the stellar dip above 0.7,
+as expected when too much sky has been subtracted.
+\item Less than 35\% of the dip remains, in absolute value, after correcting
+the sky with faint nearby pixels, with faint pixels farther out, and with
+pixels that avoid both the pipeline's sky mask and the moving source.
+\item The brightest changes in at least seven half-hour images lie on a
+straight path that spans the center of the event.
+\item That path passes within 1.5 pixels of a pipeline sky pixel during the
+event.
+\end{enumerate}
+
+A second measurement uses no motion at all. It replaces the
+sky with the median of fixed faint pixels outside the aperture and the
+pipeline's sky mask. This separates two questions: whether a dip depends on the
+choice of sky pixels, and whether something moved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\linewidth]{figure2.png}
+\caption{Share of each dip that remains with the fixed alternative sky, which
+uses no information about motion. Shading marks the 35\% limit. Dips without
+a moving source keep their depth. Orange points pass every condition of the
+test. Titles count all measurable events; the panels show those with a dip above three
+uncertainties.}
+\label{fig:samples}
+\end{figure}
+
+\section{Results}
+The test flags 92 of 185 original candidates (49.7\%; exact 95\% interval
+42.3--57.2\%), 9 of 152 held-out candidates (5.9\%; 2.7--10.9\%) and 0 of 157
+known-planet transits (below 2.3\%). It flags none of 534 comparison windows
+taken from the same files, usually a week from the event.
+
+The fixed-sky measurement separates the dips clearly
+(Figure~\ref{fig:samples}). In the original group, 124 of 136 dips
+with a moving source fall below 35\%, against none of 43 without one. In the
+held-out group the counts are 16 of 22 and 0 of 106; one more dip, on a bright star, leaves
+too few clean pixels to measure. This met the predictions
+of more than half and less than 10\%. The third prediction was that fewer than
+5\% of known-planet transits would be flagged.
+
+\textit{Which objects.} I measured each flagged source again in wider
+full-frame images, using light centroids and no catalog position, and compared
+the result with \href{https://ssd-api.jpl.nasa.gov/doc/sb_ident.html}{JPL
+positions} as seen from TESS. All 101 match a known object in position, speed
+and direction, with median differences of 1.8~arcsec and
+0.13~arcsec~hr$^{-1}$. There are 96 distinct objects: 95 asteroids and
+comet 193P/LINEAR--NEAT, which I described separately \citep{comet}. To estimate chance matches in the
+held-out group, I kept the measured velocities and moved the positions at
+random within the real surrounding fields. Even with limits of 21~arcsec and
+4~arcsec~hr$^{-1}$, this predicts 0.002 accidental matches among 16 dips.
+
+\textit{Raw counts.} Changing only the sky pixels in uncalibrated data
+removes 56 of the 92 original dips and 5 of the 9 held-out ones. It removes
+none of the 285 dips without a moving source in the three samples. In the other 40 flagged
+cases the dip also falls below 35\% with other sky pixels, but a simple mean of the
+pipeline's sky pixels does not reproduce the pipeline dip well enough to count them. I added this check and the wider-image matching after seeing the
+held-out result.
+
+\textit{Why the groups differ.} The median ecliptic latitude is $13^\circ$ for
+the original candidates and $41^\circ$ for the held-out ones, and asteroids are concentrated near the
+ecliptic. Latitude does not explain everything. Within $20^\circ$ the test
+flags 71 of 125 original and 8 of 45 held-out events. The original group
+excludes stars with a second transit. It also contains many entries from one contributor
+(66 of 103 flagged, against 6 of 51 in the held-out group). The two fractions
+describe how these lists were built as much as they describe TESS.
+
+\section{Limits}
+\textit{The cut is a choice.} Limits of 10, 20, 25, 35, 50 and 65\% flag 7, 33,
+52, 92, 112 and 118 original dips and 2, 5, 7, 9, 13 and 14 held-out ones. No
+natural gap marks the right value. Across 288 combinations of four thresholds,
+no known planet is flagged and the held-out fraction is always the lower one.
+
+\textit{A planet can hide.} Only three known-planet transits had
+a moving source nearby, so the zero above says little about real transits that
+coincide with one. I therefore added the changing light of flagged
+crossings to the pixels of known-planet transits. The test flags 76 of the 373
+resulting dips. It flags 55 of 103 when the planet supplies at most 35\% of the
+apparent dip, and 2 of 51 when it supplies more than 75\%. A flag means
+that most of the dip is consistent with contaminated sky. It is not evidence
+that the star has no planet. In eight original cases a loss above three uncertainties
+remains with the fixed sky, though none does once the moving source is also masked:
+TIC 9376051, 14611330, 95857505, 239142212, 250187388, 252908198, 350517548
+and 388803989.
+
+\textit{An unflagged star is not cleared.} The test covers one mechanism. Asteroids can
+also mimic transits through the detector columns, as in TIC 27550937
+\citep{iris}, an original candidate that this test does not flag. Moving light with an ambiguous
+track, partial coverage or a dip that is only partly removed also goes unflagged.
+
+\textit{Earlier warnings.} Automated vetting had already rejected signals on many
+of these stars. In the ExoMiner++ tables \citep{exominer,exominer2}, 47 of the 92 flagged original
+stars carry a non-planet label at a matching time. So do 41 of 93
+unflagged stars, so these labels do not support the test. They also give no cause. On Planet Hunters
+TESS, volunteer mhuten named asteroid 7148 Reinholdbien for
+\href{https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/965063?comment=1597163}{TIC 16326602}
+in 2019 and suggested an asteroid for
+\href{https://www.zooniverse.org/projects/nora-dot-eisner/planet-hunters-tess/talk/2112/2183739?comment=3580620}{TIC 262725099}
+in 2021. I do not claim that the 101 are newly recognized false alarms.
+
+\section{Use}
+Table~\ref{tab:flagged} lists the flagged stars. TIC 356657070 is another
+candidate from \citet{lafarga}, who again warned of a possible false alarm.
+Its 2.6\% dip coincides with asteroid 278 Paulina, and the
+corrected flux shows no loss. For any single transit, comparing the light curve
+under two sets of sky pixels and querying JPL at the time of the event is quick, and worth
+doing before telescope time is requested.
+
+The \href{https://github.com/apoorvdarshan/tess-asteroid-dips}{code, protocol and
+per-star results} and a \href{https://apoorvdarshan.github.io/tess-asteroid-dips/}{page for
+looking up a star} accompany this
+\href{https://doi.org/10.5281/zenodo.25523172}{preprint (doi:10.5281/zenodo.25523172)}.
+The paper is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{acknowledgments}
+This work uses TESS \href{https://doi.org/10.17909/t9-yk4w-zc73}{target pixel files} and
+\href{https://doi.org/10.17909/0cp4-2j79}{full-frame images} from MAST at STScI, operated by
+AURA under NASA contract NAS5-26555. NASA's Explorer Program funds TESS.
+It made use of ExoFOP and the NASA Exoplanet Archive, both operated by Caltech under contract
+with NASA, and of JPL's Small-Body Identification and Horizons services. AI
+systems carried out much of the research, analysis code, interpretation, plotting and
+writing under my direction: OpenAI GPT-6.3 Astra and Anthropic Claude Opus
+5.6, both through OpenCode. DeepSeek models served as critical reviewers of
+the code and claims. I take responsibility for the result.
+\end{acknowledgments}
+\facilities{TESS, Exoplanet Archive, ExoFOP}
+\software{Astropy, NumPy, SciPy, pandas, Matplotlib, TESSCut, JPL Horizons}
+
+\begin{thebibliography}{}
+\bibitem[Cassese et al.(2026)]{cassese} Cassese, B., Vega, J., Yahalomi, D. A., et al. 2026, AJ, 171, 136, \href{https://doi.org/10.3847/1538-3881/ae346a}{doi:10.3847/1538-3881/ae346a}
+\bibitem[Darshan(2026a)]{iris} Darshan, A. 2026a, An Apparent Transit of TIC 27550937 Linked to Asteroid (7) Iris over 300 TESS Pixels Away, Zenodo, \href{https://doi.org/10.5281/zenodo.25481443}{doi:10.5281/zenodo.25481443}
+\bibitem[Darshan(2026b)]{comet} Darshan, A. 2026b, An Apparent Transit of TIC 262725099 Linked to Comet 193P/LINEAR-NEAT in TESS Background Pixels, Zenodo, \href{https://doi.org/10.5281/zenodo.25484493}{doi:10.5281/zenodo.25484493}
+\bibitem[Hawthorn et al.(2024)]{hawthorn} Hawthorn, F., Gill, S., Bayliss, D., et al. 2024, MNRAS, 528, 1841, \href{https://doi.org/10.1093/mnras/stad3783}{doi:10.1093/mnras/stad3783}
+\bibitem[Lafarga et al.(2026)]{lafarga} Lafarga, M., Armstrong, D. J., Cui, K., et al. 2026, \href{https://arxiv.org/abs/2603.22597}{arXiv:2603.22597}
+\bibitem[Magliano et al.(2024)]{magliano} Magliano, C., Covone, G., Nascimbeni, V., et al. 2024, MNRAS, 528, 2851, \href{https://doi.org/10.1093/mnras/stae210}{doi:10.1093/mnras/stae210}
+\bibitem[McBee(2026)]{mcbee} McBee, J. 2026, RNAAS, 10, 347, \href{https://doi.org/10.3847/2515-5172/aec2b9}{doi:10.3847/2515-5172/aec2b9}
+\bibitem[Martinho \& Valizadegan(2025a)]{exominer} Martinho, M., \& Valizadegan, H. 2025a, ExoMiner++: Enhanced Transit Classification and a New Vetting Catalog for 2-Minute TESS Data, Zenodo, \href{https://doi.org/10.5281/zenodo.15466293}{doi:10.5281/zenodo.15466293}
+\bibitem[Martinho \& Valizadegan(2025b)]{exominer2} Martinho, M., \& Valizadegan, H. 2025b, ExoMiner++ 2.0: Vetting TESS Full-Frame Image Transit Signals, Zenodo, \href{https://doi.org/10.5281/zenodo.17707413}{doi:10.5281/zenodo.17707413}
+\end{thebibliography}
+
+\input{table.tex}
+\end{document}
