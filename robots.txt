@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tess-asteroid-dips.apoorvdarshan.com/sitemap.xml
