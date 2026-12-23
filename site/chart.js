@@ -111,7 +111,7 @@ async function load() {
 }
 
 async function visits() {
-  if (location.origin !== 'https://apoorvdarshan.github.io') return
+  if (location.origin !== 'https://tess-asteroid-dips.apoorvdarshan.com') return
   const key = 'tess-asteroid-dips:visit'
   const day = new Date().toISOString().slice(0, 10)
   let method = 'GET'

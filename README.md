@@ -1,6 +1,6 @@
 # Passing asteroids among TESS single-transit candidates
 
-**[Read the preprint](paper/asteroids.pdf) · [Look up a star](https://apoorvdarshan.github.io/tess-asteroid-dips/) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25523172)**
+**[Read the preprint](paper/asteroids.pdf) · [Look up a star](https://tess-asteroid-dips.apoorvdarshan.com/) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25523172)**
 
 [Apoorv Darshan](https://orcid.org/0009-0006-8989-0151) · 22 December 2026 · Preprint, not peer reviewed
 
